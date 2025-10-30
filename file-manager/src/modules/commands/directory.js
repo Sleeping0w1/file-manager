@@ -6,7 +6,6 @@ export async function newDirectory(pathToDir, currentPath) {
   try {
     const normalizedPath = path.normalize(pathToDir);
     const result = path.isAbsolute(normalizedPath) ? normalizedPath : path.join(currentPath, normalizedPath);
-    console.log(pathToDir, result);
     await fs.access(result, fs.constants.F_OK);
     return result;
   } catch (error) {

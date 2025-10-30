@@ -37,9 +37,8 @@ export default class Cli {
             break;
           }
           case "cd": {
-            console.log(parsedReceived.slice(1).join(' '));
             this.#directory = await newDirectory(parsedReceived.slice(1).join(' '), this.#directory);
-            console.log(this.#directory);
+            this.printDirectory();
             break;
           }
           case "ls": {
