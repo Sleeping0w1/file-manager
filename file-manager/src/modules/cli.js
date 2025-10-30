@@ -5,7 +5,9 @@ export default class Cli {
   #reader = readline.createInterface(process.stdin, process.stdout);
   #username = "Guest";
   constructor(username) {
-    this.#username = username;
+    if (username) {
+      this.#username = username;
+    }
   }
 
   start() {

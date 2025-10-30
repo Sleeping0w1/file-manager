@@ -1,7 +1,10 @@
 import process from "node:process";
 import Cli from "./modules/cli.js";
 
-const username = "Test";
+const username = process.argv
+  .slice(2)
+  .find((arg) => arg.includes("--username="))
+  ?.replace("--username=", "");
 const cli = new Cli(username);
 cli.start();
 
