@@ -1,10 +1,13 @@
 import process from "node:process";
 import readline from "readline";
+import { newDirectory } from "./commands/directory.js";
 
 export default class Cli {
+  #directory = "";
   #reader = readline.createInterface(process.stdin, process.stdout);
   #username = "Guest";
-  constructor(username) {
+  constructor(dirname, username) {
+    this.#directory = dirname;
     if (username) {
       this.#username = username;
     }
@@ -12,9 +15,10 @@ export default class Cli {
 
   start() {
     console.log(`Welcome to the File Manager, ${this.#username}!`);
-    this.#reader.on("line", (received) => {
-      this.#handlingInput(received);
+    this.#reader.on("line", async (received) => {
+      await this.#handlingInput(received);
     });
+    this.printDirectory();
   }
 
   stop() {
@@ -22,20 +26,38 @@ export default class Cli {
     console.log(`Thank you for using File Manager, ${this.#username}, goodbye!`);
   }
 
-  #handlingInput(received) {
-    if (typeof received == "string") {
-      switch (received) {
-        case ".exit":
-          process.exit();
-        default:
-          this.#logError();
+  async #handlingInput(received) {
+    try {
+      if (typeof received == "string") {
+        const parsedReceived = received.split(" ");
+        const command = parsedReceived[0];
+        switch (command) {
+          case "up": {
+            console.log("up");
+            break;
+          }
+          case "cd": {
+            this.#directory = await newDirectory(parsedReceived[1], this.#directory);
+            console.log(this.#directory);
+            break;
+          }
+          case "ls": {
+            console.log("ls");
+            break;
+          }
+          case ".exit":
+            process.exit();
+          default:
+            throw new Error("Invalid input");
+        }
+      } else {
+        throw new Error("Invalid input");
       }
-    } else {
-      this.#logError();
+    } catch (err) {
+      console.log(err.message);
     }
   }
-
-  #logError() {
-    console.log("Invalid input");
+  printDirectory() {
+    console.log(`You are currently in ${this.#directory}`);
   }
 }
