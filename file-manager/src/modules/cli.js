@@ -36,7 +36,8 @@ export default class Cli {
         const command = params[0];
         switch (command) {
           case "up": {
-            console.log("up");
+            this.#directory = await newDirectory("../", this.#directory);
+            this.printDirectory();
             break;
           }
           case "cd": {
