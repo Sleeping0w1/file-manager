@@ -1,6 +1,7 @@
 import process from "node:process";
 import readline from "readline";
 import { newDirectory } from "./commands/directory.js";
+import ls from "./commands/ls.js";
 
 export default class Cli {
   #directory = "";
@@ -44,7 +45,7 @@ export default class Cli {
             break;
           }
           case "ls": {
-            console.log("ls");
+            console.table(await ls(this.#directory));
             break;
           }
           case ".exit":
