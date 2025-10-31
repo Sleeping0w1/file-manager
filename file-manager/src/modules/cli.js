@@ -48,6 +48,34 @@ export default class Cli {
             console.table(await ls(this.#directory));
             break;
           }
+          case "cat": {
+            console.log("cat");
+            break;
+          }
+          case "add": {
+            console.log("add");
+            break;
+          }
+          case "mkdir": {
+            console.log("mkdir");
+            break;
+          }
+          case "rn": {
+            console.log("rn");
+            break;
+          }
+          case "cp": {
+            console.log("cp");
+            break;
+          }
+          case "mv": {
+            console.log("mv");
+            break;
+          }
+          case "rm": {
+            console.log("rm");
+            break;
+          }
           case ".exit":
             process.exit();
             break;
