@@ -37,12 +37,10 @@ export default class Cli {
         switch (command) {
           case "up": {
             this.#directory = await newDirectory("../", this.#directory);
-            this.printDirectory();
             break;
           }
           case "cd": {
             this.#directory = await newDirectory(params[1], this.#directory);
-            this.printDirectory();
             break;
           }
           case "ls": {
@@ -55,6 +53,7 @@ export default class Cli {
           default:
             throw new Error("Invalid input");
         }
+        this.printDirectory();
       } else {
         throw new Error("Invalid input");
       }
