@@ -4,8 +4,7 @@ import { fileURLToPath } from "url";
 
 export async function newDirectory(pathToDir, currentPath) {
   try {
-    const normalizedPath = path.normalize(pathToDir);
-    const result = path.isAbsolute(normalizedPath) ? normalizedPath : path.join(currentPath, normalizedPath);
+    const result = path.isAbsolute(pathToDir) ? pathToDir : path.join(currentPath, pathToDir);
     await fs.access(result, fs.constants.F_OK);
     return result;
   } catch (error) {

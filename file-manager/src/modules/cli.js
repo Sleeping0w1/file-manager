@@ -19,6 +19,9 @@ export default class Cli {
       await this.#handlingInput(received);
     });
     this.printDirectory();
+    console.log(
+      "if the file path contains spaces, specify the path in the 'path_to_file/directory' format"
+    );
   }
 
   stop() {
@@ -28,16 +31,16 @@ export default class Cli {
 
   async #handlingInput(received) {
     try {
-      if (typeof received == "string") {
-        const parsedReceived = received.split(" ");
-        const command = parsedReceived[0];
+      if (typeof received === "string") {
+        const params = this.#getParams(received);
+        const command = params[0];
         switch (command) {
           case "up": {
             console.log("up");
             break;
           }
           case "cd": {
-            this.#directory = await newDirectory(parsedReceived.slice(1).join(' '), this.#directory);
+            this.#directory = await newDirectory(params[1], this.#directory);
             this.printDirectory();
             break;
           }
@@ -47,6 +50,7 @@ export default class Cli {
           }
           case ".exit":
             process.exit();
+            break;
           default:
             throw new Error("Invalid input");
         }
@@ -59,5 +63,21 @@ export default class Cli {
   }
   printDirectory() {
     console.log(`You are currently in ${this.#directory}`);
+  }
+
+  #getParams(received) {
+    const parsedReceived = received.split(" ");
+    let result = [parsedReceived[0]];
+    const params = parsedReceived.slice(1).join(" ").trim();
+    if (received.includes("'")) {
+      params.split("'").forEach((element) => {
+        if (element.length > 0 && element !== " ") {
+          result.push(element.trim());
+        }
+      });
+    } else {
+      result = result.concat(params);
+    }
+    return result;
   }
 }
