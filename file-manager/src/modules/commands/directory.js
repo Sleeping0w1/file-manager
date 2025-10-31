@@ -1,10 +1,11 @@
 import path from "node:path";
 import fs from "node:fs/promises";
 import { fileURLToPath } from "url";
+import getAbsolutePath from "../getAbsolutePath";
 
 export async function newDirectory(pathToDir, currentPath) {
   try {
-    const result = path.isAbsolute(pathToDir) ? pathToDir : path.join(currentPath, pathToDir);
+    const result = getAbsolutePath(pathToDir, currentPath);
     await fs.access(result, fs.constants.F_OK);
     return result;
   } catch (error) {
