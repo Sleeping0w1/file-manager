@@ -9,6 +9,7 @@ import rn from "./commands/rn.js";
 import cp from "./commands/cp.js";
 import { rm } from "./commands/rm.js";
 import mv from "./commands/mv.js";
+import os from "./commands/os.js";
 
 export default class Cli {
   #directory = "";
@@ -105,6 +106,13 @@ export default class Cli {
               break;
             }
             await rm(params[1], this.#directory);
+            break;
+          }
+          case "os": {
+            if (params[1] === undefined) {
+              break;
+            }
+            os(params[1]);
             break;
           }
           case ".exit":
