@@ -5,6 +5,7 @@ import ls from "./commands/ls.js";
 import cat from "./commands/cat.js";
 import add from "./commands/add.js";
 import mkdir from "./commands/mkdir.js";
+import rn from "./commands/rn.js";
 
 export default class Cli {
   #directory = "";
@@ -64,7 +65,7 @@ export default class Cli {
             break;
           }
           case "rn": {
-            console.log("rn");
+            await rn(params[1], params[2], this.#directory);
             break;
           }
           case "cp": {
