@@ -45,6 +45,9 @@ export default class Cli {
             break;
           }
           case "cd": {
+            if (params[1] === undefined) {
+              break;
+            }
             this.#directory = await newDirectory(params[1], this.#directory);
             break;
           }
@@ -53,18 +56,30 @@ export default class Cli {
             break;
           }
           case "cat": {
+            if (params[1] === undefined) {
+              break;
+            }
             await cat(params[1], this.#directory);
             break;
           }
           case "add": {
+            if (params[1] === undefined) {
+              break;
+            }
             await add(params[1], this.#directory);
             break;
           }
           case "mkdir": {
+            if (params[1] === undefined) {
+              break;
+            }
             await mkdir(params[1], this.#directory);
             break;
           }
           case "rn": {
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
             await rn(params[1], params[2], this.#directory);
             break;
           }
