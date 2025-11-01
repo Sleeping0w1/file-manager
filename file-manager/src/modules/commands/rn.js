@@ -3,7 +3,6 @@ import path from "path";
 import getAbsolutePath from "../getAbsolutePath.js";
 
 export default async function rn(oldPath, newName, baseDir) {
-  console.log(arguments);
   const oldAbsolutePath = getAbsolutePath(oldPath, baseDir);
   const newAbsolutePath = path.join(path.dirname(oldAbsolutePath), newName);
   try {
