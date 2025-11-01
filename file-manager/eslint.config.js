@@ -44,7 +44,13 @@ export default [
       "no-buffer-constructor": "error",
       "no-path-concat": "error",
 
-      "prettier/prettier": "error"
+      "prettier/prettier": [
+        "error",
+        {},
+        {
+          usePrettierrc: true
+        }
+      ]
     }
   },
   {
