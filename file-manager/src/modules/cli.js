@@ -10,6 +10,7 @@ import cp from "./commands/cp.js";
 import { rm } from "./commands/rm.js";
 import mv from "./commands/mv.js";
 import os from "./commands/os.js";
+import hash from "./commands/hash.js";
 
 export default class Cli {
   #directory = "";
@@ -113,6 +114,13 @@ export default class Cli {
               break;
             }
             os(params[1]);
+            break;
+          }
+          case "hash": {
+            if (params[1] === undefined) {
+              break;
+            }
+            console.log(await hash(params[1], this.#directory));
             break;
           }
           case ".exit":
