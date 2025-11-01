@@ -1,7 +1,8 @@
 import process from "node:process";
 import readline from "readline";
-import { newDirectory } from "./commands/directory.js";
+import newDirectory from "./commands/directory.js";
 import ls from "./commands/ls.js";
+import cat from "./commands/cat.js";
 
 export default class Cli {
   #directory = "";
@@ -49,7 +50,7 @@ export default class Cli {
             break;
           }
           case "cat": {
-            console.log("cat");
+            await cat(params[1], this.#directory);
             break;
           }
           case "add": {
