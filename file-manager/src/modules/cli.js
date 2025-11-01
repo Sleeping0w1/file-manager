@@ -11,6 +11,8 @@ import { rm } from "./commands/rm.js";
 import mv from "./commands/mv.js";
 import os from "./commands/os.js";
 import hash from "./commands/hash.js";
+import compress from "./commands/compress.js";
+import decompress from "./commands/decompress.js";
 
 export default class Cli {
   #directory = "";
@@ -121,6 +123,20 @@ export default class Cli {
               break;
             }
             console.log(await hash(params[1], this.#directory));
+            break;
+          }
+          case "compress": {
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
+            await compress(params[1], params[2], this.#directory);
+            break;
+          }
+          case "decompress": {
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
+            await decompress(params[1], params[2], this.#directory);
             break;
           }
           case ".exit":
