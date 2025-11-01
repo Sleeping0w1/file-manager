@@ -4,11 +4,15 @@ import zlib from "node:zlib";
 import getAbsolutePath from "../getAbsolutePath.js";
 
 export default async function decompress(filePath, destinationPath, baseDir) {
-  const absoluteFilePath = getAbsolutePath(filePath, baseDir);
-  const absoluteDestinationPath = getAbsolutePath(destinationPath, baseDir);
-  return pipeline(
-    createReadStream(absoluteFilePath),
-    zlib.createBrotliDecompress(),
-    createWriteStream(absoluteDestinationPath)
-  );
+  try {
+    const absoluteFilePath = getAbsolutePath(filePath, baseDir);
+    const absoluteDestinationPath = getAbsolutePath(destinationPath, baseDir);
+    return await pipeline(
+      createReadStream(absoluteFilePath),
+      zlib.createBrotliDecompress(),
+      createWriteStream(absoluteDestinationPath)
+    );
+  } catch (err) {
+    throw err.message === "Invalid input" ? err : new Error("Operation failed");
+  }
 }
