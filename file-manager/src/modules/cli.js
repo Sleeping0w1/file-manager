@@ -1,7 +1,14 @@
 import process from "node:process";
 import readline from "readline";
-import { newDirectory } from "./commands/directory.js";
+import newDirectory from "./commands/directory.js";
 import ls from "./commands/ls.js";
+import cat from "./commands/cat.js";
+import add from "./commands/add.js";
+import mkdir from "./commands/mkdir.js";
+import rn from "./commands/rn.js";
+import cp from "./commands/cp.js";
+import { rm } from "./commands/rm.js";
+import mv from "./commands/mv.js";
 
 export default class Cli {
   #directory = "";
@@ -41,11 +48,63 @@ export default class Cli {
             break;
           }
           case "cd": {
+            if (params[1] === undefined) {
+              break;
+            }
             this.#directory = await newDirectory(params[1], this.#directory);
             break;
           }
           case "ls": {
             console.table(await ls(this.#directory));
+            break;
+          }
+          case "cat": {
+            if (params[1] === undefined) {
+              break;
+            }
+            await cat(params[1], this.#directory);
+            break;
+          }
+          case "add": {
+            if (params[1] === undefined) {
+              break;
+            }
+            await add(params[1], this.#directory);
+            break;
+          }
+          case "mkdir": {
+            if (params[1] === undefined) {
+              break;
+            }
+            await mkdir(params[1], this.#directory);
+            break;
+          }
+          case "rn": {
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
+            await rn(params[1], params[2], this.#directory);
+            break;
+          }
+          case "cp": {
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
+            await cp(params[1], params[2], this.#directory);
+            break;
+          }
+          case "mv": {
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
+            await mv(params[1], params[2], this.#directory);
+            break;
+          }
+          case "rm": {
+            if (params[1] === undefined) {
+              break;
+            }
+            await rm(params[1], this.#directory);
             break;
           }
           case ".exit":
@@ -77,7 +136,7 @@ export default class Cli {
         }
       });
     } else {
-      result = result.concat(params);
+      result = result.concat(parsedReceived.slice(1));
     }
     return result;
   }
