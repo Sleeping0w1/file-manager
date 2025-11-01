@@ -108,7 +108,7 @@ export default class Cli {
         }
       });
     } else {
-      result = result.concat(params);
+      result = result.concat(parsedReceived.slice(1));
     }
     return result;
   }
