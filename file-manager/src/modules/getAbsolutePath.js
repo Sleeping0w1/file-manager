@@ -8,5 +8,9 @@ import path from "node:path";
  * @returns {string} Абсолютный путь
  */
 export default function getAbsolutePath(targetPath, baseDir) {
-  return path.isAbsolute(targetPath) ? targetPath : path.join(baseDir, targetPath);
+  try {
+    return path.isAbsolute(targetPath) ? targetPath : path.join(baseDir, targetPath);
+  } catch {
+    throw new Error("Invalid input");
+  }
 }
