@@ -6,6 +6,7 @@ import cat from "./commands/cat.js";
 import add from "./commands/add.js";
 import mkdir from "./commands/mkdir.js";
 import rn from "./commands/rn.js";
+import cp from "./commands/cp.js";
 
 export default class Cli {
   #directory = "";
@@ -84,7 +85,10 @@ export default class Cli {
             break;
           }
           case "cp": {
-            console.log("cp");
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
+            await cp(params[1], params[2], this.#directory);
             break;
           }
           case "mv": {
