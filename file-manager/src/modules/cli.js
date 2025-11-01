@@ -4,6 +4,7 @@ import newDirectory from "./commands/directory.js";
 import ls from "./commands/ls.js";
 import cat from "./commands/cat.js";
 import add from "./commands/add.js";
+import mkdir from "./commands/mkdir.js";
 
 export default class Cli {
   #directory = "";
@@ -59,7 +60,7 @@ export default class Cli {
             break;
           }
           case "mkdir": {
-            console.log("mkdir");
+            await mkdir(params[1], this.#directory);
             break;
           }
           case "rn": {
