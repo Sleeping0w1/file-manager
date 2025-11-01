@@ -3,6 +3,7 @@ import readline from "readline";
 import newDirectory from "./commands/directory.js";
 import ls from "./commands/ls.js";
 import cat from "./commands/cat.js";
+import add from "./commands/add.js";
 
 export default class Cli {
   #directory = "";
@@ -54,7 +55,7 @@ export default class Cli {
             break;
           }
           case "add": {
-            console.log("add");
+            await add(params[1], this.#directory);
             break;
           }
           case "mkdir": {
