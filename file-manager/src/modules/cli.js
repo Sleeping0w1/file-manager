@@ -8,6 +8,7 @@ import mkdir from "./commands/mkdir.js";
 import rn from "./commands/rn.js";
 import cp from "./commands/cp.js";
 import { rm } from "./commands/rm.js";
+import mv from "./commands/mv.js";
 
 export default class Cli {
   #directory = "";
@@ -93,7 +94,10 @@ export default class Cli {
             break;
           }
           case "mv": {
-            console.log("mv");
+            if (params[1] === undefined || params[2] === undefined) {
+              break;
+            }
+            await mv(params[1], params[2], this.#directory);
             break;
           }
           case "rm": {
